@@ -16,13 +16,8 @@
   --gold:#c9a86a;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#07070a;color:var(--ink);font-family:Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;
-  background:radial-gradient(760px 420px at 15% -6%,rgba(201,168,106,.16),transparent 60%),
-             radial-gradient(700px 500px at 90% 4%,rgba(201,168,106,.10),transparent 60%),
-             radial-gradient(rgba(201,168,106,.20) 1px, transparent 1.4px);
-  background-size:auto,auto,130px 130px}
-.wrap{max-width:1060px;margin:0 auto;padding:34px 20px 60px;position:relative}
+body{background:linear-gradient(160deg,#e8eef8 0%,#f4f7fc 55%,#e2eaf6 100%);color:var(--ink);font-family:Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden;display:flex;align-items:center;justify-content:center}
+.wrap{width:100%;max-width:1060px;margin:0 auto;padding:28px 20px;position:relative}
 button{font-family:inherit}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 
@@ -32,7 +27,7 @@ button{font-family:inherit}
 .banner h1{color:#fff;font-size:clamp(34px,6vw,54px);font-weight:700;letter-spacing:.01em}
 
 /* ============ checkout card ============ */
-.checkout{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.75);animation:rise .6s cubic-bezier(.2,.8,.25,1) both}
+.checkout{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px -25px rgba(30,64,175,.35);animation:rise .6s cubic-bezier(.2,.8,.25,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
 /* top bar */
@@ -190,8 +185,6 @@ footer b{color:#9b97a8;letter-spacing:.24em}
 </head>
 <body>
 <div class="wrap">
-
-  <div class="banner"><h1>Checkout Page</h1></div>
 
   <div class="checkout">
     <!-- top bar -->
@@ -360,86 +353,6 @@ footer b{color:#9b97a8;letter-spacing:.24em}
     </div>
   </div>
 
-  <!-- CODE PANELS -->
-  <div class="code-head"><h2>The code behind it</h2><p>The three panels from the Reel — index.html · style.css · app.js — values sync live with the form.</p></div>
-  <div class="code-grid">
-    <div class="codewin red"><div class="codewin-bar"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span><span class="fn">index.html</span><button class="copy-btn" data-copy="codeHtml" type="button">Copy</button></div>
-<pre id="codeHtml"><span class="ln">1</span><span class="com">&lt;!DOCTYPE html&gt;</span>
-<span class="ln">2</span>&lt;<span class="tag">html</span> <span class="prop">lang</span>=<span class="str">"en"</span>&gt;
-<span class="ln">3</span>&lt;<span class="tag">head</span>&gt;
-<span class="ln">4</span>  &lt;<span class="tag">meta</span> <span class="prop">charset</span>=<span class="str">"UTF-8"</span> /&gt;
-<span class="ln">5</span>  &lt;<span class="tag">title</span>&gt;Sable Checkout&lt;/<span class="tag">title</span>&gt;
-<span class="ln">6</span>  &lt;<span class="tag">link</span> <span class="prop">rel</span>=<span class="str">"stylesheet"</span>
-<span class="ln">7</span>        <span class="prop">href</span>=<span class="str">"style.css"</span> /&gt;
-<span class="ln">8</span>&lt;/<span class="tag">head</span>&gt;
-<span class="ln">9</span>&lt;<span class="tag">body</span>&gt;
-<span class="ln">10</span>  &lt;<span class="tag">main</span> <span class="prop">class</span>=<span class="str">"checkout"</span>&gt;
-<span class="ln">11</span>    &lt;<span class="tag">section</span> <span class="prop">class</span>=<span class="str">"card-preview"</span>&gt;
-<span class="ln">12</span>      &lt;<span class="tag">div</span> <span class="prop">class</span>=<span class="str">"card"</span> <span class="prop">id</span>=<span class="str">"card"</span>&gt;
-<span class="ln">13</span>        &lt;<span class="tag">span</span> <span class="prop">id</span>=<span class="str">"cardNumber"</span>&gt;
-<span class="ln">14</span>          <span class="live-val" data-live="num">4242 4242 4242 4242</span>
-<span class="ln">15</span>        &lt;/<span class="tag">span</span>&gt;
-<span class="ln">16</span>      &lt;/<span class="tag">div</span>&gt;
-<span class="ln">17</span>    &lt;/<span class="tag">section</span>&gt;
-<span class="ln">18</span>    &lt;<span class="tag">form</span> <span class="prop">id</span>=<span class="str">"payForm"</span>&gt;…&lt;/<span class="tag">form</span>&gt;
-<span class="ln">19</span>  &lt;/<span class="tag">main</span>&gt;
-<span class="ln">20</span>  &lt;<span class="tag">script</span> <span class="prop">src</span>=<span class="str">"app.js"</span>&gt;&lt;/<span class="tag">script</span>&gt;
-<span class="ln">21</span>&lt;/<span class="tag">body</span>&gt;
-<span class="ln">22</span>&lt;/<span class="tag">html</span>&gt;</pre></div>
-
-    <div class="codewin blue"><div class="codewin-bar"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span><span class="fn">style.css</span><button class="copy-btn" data-copy="codeCss" type="button">Copy</button></div>
-<pre id="codeCss"><span class="ln">1</span><span class="com">/* Sable checkout */</span>
-<span class="ln">2</span>* { <span class="prop">box-sizing</span>: border-box; }
-<span class="ln">3</span>
-<span class="ln">4</span><span class="tag">body</span> {
-<span class="ln">5</span>  <span class="prop">font-family</span>: Inter, system-ui,
-<span class="ln">6</span>    sans-serif;
-<span class="ln">7</span>  <span class="prop">background</span>: <span class="num">#07070a</span>;
-<span class="ln">8</span>}
-<span class="ln">9</span>
-<span class="ln">10</span><span class="prop">.checkout</span> {
-<span class="ln">11</span>  <span class="prop">background</span>: white;
-<span class="ln">12</span>  <span class="prop">border-radius</span>: <span class="num">22px</span>;
-<span class="ln">13</span>  <span class="prop">display</span>: grid;
-<span class="ln">14</span>}
-<span class="ln">15</span>
-<span class="ln">16</span><span class="prop">.card</span> {
-<span class="ln">17</span>  <span class="prop">background</span>: linear-gradient(
-<span class="ln">18</span>    <span class="num">115deg</span>, white, <span class="num">#a9c6ef</span>);
-<span class="ln">19</span>  <span class="prop">transform-style</span>: preserve-3d;
-<span class="ln">20</span>  <span class="prop">transition</span>: transform <span class="num">.7s</span>;
-<span class="ln">21</span>}
-<span class="ln">22</span><span class="prop">.card.flipped</span> {
-<span class="ln">23</span>  <span class="prop">transform</span>: rotateY(<span class="num">180deg</span>);
-<span class="ln">24</span>}</pre></div>
-
-    <div class="codewin yellow"><div class="codewin-bar"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span><span class="fn">app.js</span><button class="copy-btn" data-copy="codeJs" type="button">Copy</button></div>
-<pre id="codeJs"><span class="ln">1</span><span class="kw">const</span> form = document
-<span class="ln">2</span>  .<span class="fnc">getElementById</span>(<span class="str">"payForm"</span>);
-<span class="ln">3</span><span class="kw">const</span> card = document
-<span class="ln">4</span>  .<span class="fnc">getElementById</span>(<span class="str">"card"</span>);
-<span class="ln">5</span>
-<span class="ln">6</span><span class="kw">const</span> state = {
-<span class="ln">7</span>  holder: <span class="str">"</span><span class="live-val" data-live="name">A. Hasib</span><span class="str">"</span>,
-<span class="ln">8</span>  brand: <span class="str">"</span><span class="live-val" data-live="brand">visa</span><span class="str">"</span>,
-<span class="ln">9</span>  total: <span class="num">1248.00</span>,
-<span class="ln">10</span>  status: <span class="str">"</span><span class="live-val" data-live="status">idle</span><span class="str">"</span>,
-<span class="ln">11</span>};
-<span class="ln">12</span>
-<span class="ln">13</span>cvcInput.<span class="fnc">addEventListener</span>(
-<span class="ln">14</span>  <span class="str">"focus"</span>, () =&gt;
-<span class="ln">15</span>  card.classList.<span class="fnc">add</span>(<span class="str">"flipped"</span>));
-<span class="ln">16</span>
-<span class="ln">17</span>form.<span class="fnc">addEventListener</span>(<span class="str">"submit"</span>,
-<span class="ln">18</span>  <span class="kw">async</span> (e) =&gt; {
-<span class="ln">19</span>    e.<span class="fnc">preventDefault</span>();
-<span class="ln">20</span>    <span class="fnc">showAuthorising</span>();
-<span class="ln">21</span>    <span class="kw">await</span> <span class="fnc">authorise</span>(state);
-<span class="ln">22</span>    <span class="fnc">showSuccess</span>();
-<span class="ln">23</span>  });</pre></div>
-  </div>
-
-  <footer><b>SABLE</b><br>Faithful recreation of the InfiWeb Craft “Checkout Page” Reel · Single HTML file · Demo only — no real payment is processed</footer>
 </div>
 
 <script>
