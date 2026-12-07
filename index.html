@@ -358,6 +358,9 @@ footer b{color:#9b97a8;letter-spacing:.24em}
 <script>
 const $ = id => document.getElementById(id);
 const TOTAL = 1248;
+const fmt$ = n => '$' + n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2});
+$('totalDue').textContent = fmt$(TOTAL);
+$('payBtnText').textContent = 'Pay ' + fmt$(TOTAL);
 let brand = 'visa';
 
 function syncLive(key,val){ document.querySelectorAll('[data-live="'+key+'"]').forEach(el=>el.textContent=val); }
@@ -443,7 +446,7 @@ $('payForm').addEventListener('submit',e=>{
   const v=expDigits(); $('authExp').textContent=v.slice(0,2)+'/'+v.slice(2);
   $('authBrand').textContent=(brand||'card').toUpperCase();
   const brandName=(brand||'Card').replace(/^\w/,c=>c.toUpperCase());
-  $('authSub').textContent=brandName+' •••• '+d.slice(-4)+' · $1,248.00';
+  $('authSub').textContent=brandName+' •••• '+d.slice(-4)+' · '+fmt$(TOTAL);
   syncLive('status','authorising');
   show('viewAuth');
 
@@ -451,7 +454,7 @@ $('payForm').addEventListener('submit',e=>{
     $('orderNo').textContent='#SBL-'+Math.floor(100000+Math.random()*900000);
     $('revMethod').textContent=brandName+' •••• '+d.slice(-4);
     $('revName').textContent=nameEl.value.trim();
-    $('revTotal').textContent='$1,248.00';
+    $('revTotal').textContent=fmt$(TOTAL);
     syncLive('status','approved');
     show('viewSuccess');
     const sp=$('stepPayment'); sp.querySelector('.n, .ck') ;
