@@ -389,7 +389,7 @@ scene.addEventListener('pointerleave',()=>card.style.transform='');
 
 /* ---------- formatting / validation ---------- */
 function detect(d){ if(/^4/.test(d))return'visa'; if(/^(5[1-5]|2[2-7])/.test(d))return'mastercard'; if(/^3[47]/.test(d))return'amex'; if(/^6/.test(d))return'discover'; return''; }
-function luhn(d){ let s=0,a=false; for(let i=d.length-1;i>=0;i--){let n=+d[i]; if(a){n*=2; if(n>9)n-=9;} s+=n; a=!a;} return d.length>=13 && s%10===0; }
+function luhn(d){ if(/^(\d)\1+$/.test(d)) return false; let s=0,a=false; for(let i=d.length-1;i>=0;i--){let n=+d[i]; if(a){n*=2; if(n>9)n-=9;} s+=n; a=!a;} return d.length>=13 && s%10===0; }
 function fmt(d,b){ if(b==='amex') return (d.slice(0,4)+' '+d.slice(4,10)+' '+d.slice(10,15)).trim(); return d.replace(/(.{4})/g,'$1 ').trim(); }
 
 const nameEl=$('name'), numEl=$('number'), expEl=$('expiry'), cvcEl=$('cvc');
@@ -418,6 +418,7 @@ function validExpiry(){
   const v=expDigits(); if(v.length!==4) return false;
   const mm=+v.slice(0,2), yy=+v.slice(2); if(mm<1||mm>12) return false;
   const now=new Date(), cy=now.getFullYear()%100;
+  if(yy>cy+20) return false;
   return yy>cy || (yy===cy && mm>=now.getMonth()+1);
 }
 cvcEl.addEventListener('focus',()=>card.classList.add('flipped'));
@@ -433,7 +434,8 @@ function fail(el,err){ el.classList.add('err'); el.classList.remove('shake'); vo
 $('payForm').addEventListener('submit',e=>{
   e.preventDefault();
   const d=numEl.value.replace(/\D/g,'');
-  if(!luhn(d)) return fail(numEl,$('numErr'));
+  const b=detect(d);
+  if(!b || d.length!==(b==='amex'?15:16) || !luhn(d)) return fail(numEl,$('numErr'));
   if(!validExpiry()) return fail(expEl,$('expErr'));
   if(cvcEl.value.length < (brand==='amex'?4:3)) return fail(cvcEl,$('cvcErr'));
   if(nameEl.value.trim().length<3) return fail(nameEl,null);
