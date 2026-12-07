@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SABLE — Checkout</title>
-<meta name="description" content="SABLE Checkout — faithful recreation of the InfiWeb Craft Reel checkout animation: light checkout card, flipping card preview, authorising state and code panels.">
+<meta name="description" content="SABLE Checkout — faithful recreation of the InfiWeb Craft Reel checkout animation: light checkout card, flipping card preview, authorising state.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><circle cx='50' cy='50' r='17' fill='none' stroke='white' stroke-width='8'/><circle cx='50' cy='50' r='6' fill='white'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -20,11 +20,6 @@ body{background:linear-gradient(160deg,#e8eef8 0%,#f4f7fc 55%,#e2eaf6 100%);colo
 .wrap{width:100%;max-width:1060px;margin:0 auto;padding:28px 20px;position:relative}
 button{font-family:inherit}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-
-/* reel-style title banner */
-.banner{border:1.5px solid rgba(230,201,140,.85);border-radius:16px;padding:20px 10px;text-align:center;margin-bottom:30px;
-  background:linear-gradient(180deg,rgba(20,18,12,.92),rgba(8,8,10,.94));box-shadow:0 0 34px rgba(201,168,106,.28), inset 0 0 24px rgba(201,168,106,.08)}
-.banner h1{color:#fff;font-size:clamp(34px,6vw,54px);font-weight:700;letter-spacing:.01em}
 
 /* ============ checkout card ============ */
 .checkout{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px -25px rgba(30,64,175,.35);animation:rise .6s cubic-bezier(.2,.8,.25,1) both}
@@ -154,30 +149,10 @@ input.err{border-color:var(--red);box-shadow:0 0 0 3.5px rgba(220,38,38,.12)}
 .addr p{color:var(--muted);font-size:13.5px;line-height:1.65;margin-top:3px}
 .addr .tag{float:right;font-size:11px;font-weight:700;color:var(--green);background:#e8f7ee;border-radius:99px;padding:3px 10px}
 
-/* code panels — as in the Reel frames */
-.code-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:46px 0 16px;flex-wrap:wrap}
-.code-head h2{color:#fff;font-size:24px;font-weight:700}
-.code-head p{color:#a7a3b5;font-size:13px}
-.code-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.codewin{background:#0c0e14;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
-.codewin.red{border-color:rgba(248,113,113,.55)} .codewin.blue{border-color:rgba(96,165,250,.55)} .codewin.yellow{border-color:rgba(250,204,21,.5)}
-.codewin-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid #1d2130;background:#10131c}
-.codewin-bar .d{width:10px;height:10px;border-radius:50%}
-.codewin-bar .fn{margin-left:7px;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:#9aa3b2}
-.copy-btn{margin-left:auto;background:none;border:1px solid #262b3d;color:#9aa3b2;border-radius:6px;font-size:10.5px;padding:3px 8px;cursor:pointer;font-weight:600}
-.copy-btn:hover{color:#e6c98c;border-color:#c9a86a}
-.codewin pre{padding:14px 16px;font-family:"JetBrains Mono",monospace;font-size:11.3px;line-height:1.8;overflow-x:auto;color:#c0caf5;min-height:308px;white-space:pre}
-.ln{color:#3d4358;display:inline-block;width:20px;margin-right:10px;text-align:right;user-select:none}
-.kw{color:#bb9af7}.str{color:#9ece6a}.fnc{color:#7aa2f7}.num{color:#ff9e64}.com{color:#565f89}.prop{color:#73daca}.tag{color:#f7768e}
-.live-val{color:#ff9e64;border-bottom:1px dashed rgba(255,158,100,.55)}
-
-footer{margin-top:44px;text-align:center;color:#6d6a7c;font-size:12.5px;line-height:1.7}
-footer b{color:#9b97a8;letter-spacing:.24em}
 
 @media(max-width:880px){
   .grid{grid-template-columns:1fr;min-height:0}
   .stage,.simpleview{min-height:0}
-  .code-grid{grid-template-columns:1fr}
   .step.active::after{bottom:-6px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -360,8 +335,6 @@ const $ = id => document.getElementById(id);
 const TOTAL = 1248;
 let brand = 'visa';
 
-function syncLive(key,val){ document.querySelectorAll('[data-live="'+key+'"]').forEach(el=>el.textContent=val); }
-
 /* ---------- views ---------- */
 const views = ['viewPayment','viewBag','viewDelivery','viewAuth','viewSuccess'];
 function show(id){
@@ -395,7 +368,6 @@ function fmt(d,b){ if(b==='amex') return (d.slice(0,4)+' '+d.slice(4,10)+' '+d.s
 const nameEl=$('name'), numEl=$('number'), expEl=$('expiry'), cvcEl=$('cvc');
 nameEl.addEventListener('input',()=>{
   $('ccName').textContent=(nameEl.value.trim()||'YOUR NAME').toUpperCase();
-  syncLive('name', nameEl.value);
 });
 numEl.addEventListener('input',()=>{
   let d=numEl.value.replace(/\D/g,''); brand=detect(d);
@@ -405,8 +377,7 @@ numEl.addEventListener('input',()=>{
   const label=brand?brand.toUpperCase():'CARD';
   $('netLabel').textContent=label; $('ccBrand').textContent=label; $('ccBrandBack').textContent=label;
   numEl.classList.remove('err'); $('numErr').classList.remove('on');
-  syncLive('num', numEl.value); syncLive('brand', brand||'card');
-});
+   });
 function expDigits(){ return expEl.value.replace(/\D/g,''); }
 expEl.addEventListener('input',()=>{
   let v=expDigits().slice(0,4);
@@ -444,7 +415,6 @@ $('payForm').addEventListener('submit',e=>{
   $('authBrand').textContent=(brand||'card').toUpperCase();
   const brandName=(brand||'Card').replace(/^\w/,c=>c.toUpperCase());
   $('authSub').textContent=brandName+' •••• '+d.slice(-4)+' · $1,248.00';
-  syncLive('status','authorising');
   show('viewAuth');
 
   setTimeout(()=>{
@@ -452,7 +422,6 @@ $('payForm').addEventListener('submit',e=>{
     $('revMethod').textContent=brandName+' •••• '+d.slice(-4);
     $('revName').textContent=nameEl.value.trim();
     $('revTotal').textContent='$1,248.00';
-    syncLive('status','approved');
     show('viewSuccess');
     const sp=$('stepPayment'); sp.querySelector('.n, .ck') ;
     sp.innerHTML='<span class="ck">✓</span>Payment';
@@ -460,15 +429,8 @@ $('payForm').addEventListener('submit',e=>{
 });
 $('againBtn').addEventListener('click',()=>{
   $('stepPayment').innerHTML='<span class="n">3</span>Payment';
-  syncLive('status','idle');
   show('viewPayment');
 });
-
-/* ---------- copy ---------- */
-document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
-  try{ await navigator.clipboard.writeText($(b.dataset.copy).innerText); b.textContent='Copied ✓'; }catch{ b.textContent='Copy failed'; }
-  setTimeout(()=>b.textContent='Copy',1600);
-}));
 
 /* init */
 numEl.dispatchEvent(new Event('input'));
